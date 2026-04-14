@@ -1,0 +1,71 @@
+name: 'Bitbake Lint (oelint-adv)'
+description: 'Lint bitbake recipes using oelint-adv'
+branding:
+  icon: 'check-square'
+  color: 'orange'
+
+inputs:
+  files:
+    description: 'Space-separated list of files or directories to lint (default: current workspace)'
+    required: false
+    default: '.'
+  diff_only:
+    description: 'Only lint files changed in the PR diff (true/false). Requires fetch-depth: 0'
+    required: false
+    default: 'false'
+  suppress:
+    description: 'Space-separated list of rule IDs to suppress'
+    required: false
+    default: ''
+  rulefile:
+    description: 'Path to a rulefile (JSON) defining rules and severity overrides'
+    required: false
+    default: ''
+  hide:
+    description: 'Hide messages of a given severity (info, warning, or error)'
+    required: false
+    default: ''
+  mode:
+    description: 'Level of testing: fast or all (default: fast)'
+    required: false
+    default: ''
+  release:
+    description: 'Yocto release to lint against (e.g. dunfell, kirkstone, scarthgap)'
+    required: false
+    default: ''
+  fix:
+    description: 'Automatically try to fix issues (true/false)'
+    required: false
+    default: 'false'
+  exit_zero:
+    description: 'Always return success even if lint errors are found (true/false)'
+    required: false
+    default: 'false'
+  addrules:
+    description: 'Space-separated list of additional non-default rulesets to enable (e.g. jetm)'
+    required: false
+    default: ''
+  customrules:
+    description: 'Space-separated list of directories to parse for custom rulesets'
+    required: false
+    default: ''
+  constantmods:
+    description: 'Space-separated list of constant DB modifications (prefix with + to add, - to remove)'
+    required: false
+    default: ''
+  extra_layer:
+    description: 'Space-separated list of 3rd-party layer names'
+    required: false
+    default: ''
+  output:
+    description: 'File path to write findings to (default: stderr)'
+    required: false
+    default: ''
+  messageformat:
+    description: 'Custom message format (placeholders: {path} {line} {severity} {id} {msg})'
+    required: false
+    default: ''
+
+runs:
+  using: 'docker'
+  image: 'Dockerfile'
