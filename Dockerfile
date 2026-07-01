@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause
+
 FROM python:3.12-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends git \
